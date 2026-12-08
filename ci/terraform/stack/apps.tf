@@ -9,16 +9,26 @@ module "csb" {
   rds_username = data.terraform_remote_state.iaas.outputs.csb.rds.username
   rds_password = data.terraform_remote_state.iaas.outputs.csb.rds.password
 
-  ecr_access_key_id                = data.terraform_remote_state.iaas.outputs.csb.iam.ecr.access_key_id_curr
-  ecr_secret_access_key            = data.terraform_remote_state.iaas.outputs.csb.iam.ecr.secret_access_key_curr
-  instances                        = 1
-  aws_ses_default_zone             = var.csb_aws_ses_default_zone
-  aws_access_key_id_govcloud       = data.terraform_remote_state.iaas.outputs.csb.iam.csb.access_key_id_curr
-  aws_secret_access_key_govcloud   = data.terraform_remote_state.iaas.outputs.csb.iam.csb.secret_access_key_curr
+  ecr_access_key_id     = data.terraform_remote_state.iaas.outputs.csb.iam.ecr.access_key_id_curr
+  ecr_secret_access_key = data.terraform_remote_state.iaas.outputs.csb.iam.ecr.secret_access_key_curr
+  instances             = 1
+  aws_ses_default_zone  = var.csb_aws_ses_default_zone
+  # Prefer SES-specific outputs; legacy path is still supported
+  aws_access_key_id_ses_govcloud = try(
+    data.terraform_remote_state.iaas.outputs.csb.iam.ses.access_key_id_curr,
+    data.terraform_remote_state.iaas.outputs.csb.iam.csb.access_key_id_curr
+  )
+  aws_secret_access_key_ses_govcloud = try(
+    data.terraform_remote_state.iaas.outputs.csb.iam.ses.secret_access_key_curr,
+    data.terraform_remote_state.iaas.outputs.csb.iam.csb.secret_access_key_curr
+  )
   aws_region_govcloud              = var.csb_aws_region_govcloud
   aws_access_key_id_commercial     = data.terraform_remote_state.external.outputs.csb.broker_user.access_key_id_curr
   aws_secret_access_key_commercial = data.terraform_remote_state.external.outputs.csb.broker_user.secret_access_key_curr
   aws_region_commercial            = var.csb_aws_region_commercial
+
+  aws_access_key_id_openbao     = data.terraform_remote_state.iaas.outputs.csb.iam.openbao.access_key_id_curr
+  aws_secret_access_key_openbao = data.terraform_remote_state.iaas.outputs.csb.iam.openbao.secret_access_key_curr
 
   helper_aws_access_key_id     = data.terraform_remote_state.iaas.outputs.csb.iam.csb_helper.access_key_id_curr
   helper_aws_secret_access_key = data.terraform_remote_state.iaas.outputs.csb.iam.csb_helper.secret_access_key_curr
