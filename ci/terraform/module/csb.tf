@@ -42,13 +42,13 @@ resource "cloudfoundry_app" "csb" {
     TERRAFORM_UPGRADES_ENABLED = true
 
     # Access keys for managing resources provisioned by brokerpaks
-    AWS_USE_FIPS_ENDPOINT            = true
-    AWS_ACCESS_KEY_ID_GOVCLOUD       = var.aws_access_key_id_govcloud
-    AWS_SECRET_ACCESS_KEY_GOVCLOUD   = var.aws_secret_access_key_govcloud
-    AWS_REGION_GOVCLOUD              = var.aws_region_govcloud
-    AWS_ACCESS_KEY_ID_COMMERCIAL     = var.aws_access_key_id_commercial
-    AWS_SECRET_ACCESS_KEY_COMMERCIAL = var.aws_secret_access_key_commercial
-    AWS_REGION_COMMERCIAL            = var.aws_region_commercial
+    AWS_USE_FIPS_ENDPOINT              = true
+    AWS_ACCESS_KEY_ID_SES_GOVCLOUD     = var.aws_access_key_id_govcloud
+    AWS_SECRET_ACCESS_KEY_SES_GOVCLOUD = var.aws_secret_access_key_govcloud
+    AWS_REGION_GOVCLOUD                = var.aws_region_govcloud
+    AWS_ACCESS_KEY_ID_COMMERCIAL       = var.aws_access_key_id_commercial
+    AWS_SECRET_ACCESS_KEY_COMMERCIAL   = var.aws_secret_access_key_commercial
+    AWS_REGION_COMMERCIAL              = var.aws_region_commercial
 
     # Other values that are used by convention by all brokerpaks
     CLOUD_GOV_ENVIRONMENT                  = var.cloud_gov_environment
