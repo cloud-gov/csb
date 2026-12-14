@@ -103,13 +103,15 @@ variable "aws_ses_default_zone" {
   description = "When the user does not provide a domain, a subdomain will be created for them under this DNS zone."
 }
 
-variable "aws_access_key_id_govcloud" {
-  type = string
+variable "aws_access_key_id_ses_govcloud" {
+  description = "SES brokerpak IAM user's GovCloud access key"
+  type        = string
 }
 
-variable "aws_secret_access_key_govcloud" {
-  type      = string
-  sensitive = true
+variable "aws_secret_access_key_ses_govcloud" {
+  description = "SES brokerpak IAM user's GovCloud secret key"
+  type        = string
+  sensitive   = true
 }
 
 variable "aws_region_govcloud" {
