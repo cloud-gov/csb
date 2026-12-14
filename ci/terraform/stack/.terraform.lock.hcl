@@ -6,6 +6,7 @@ provider "registry.terraform.io/cloudfoundry/cloudfoundry" {
   constraints = "< 2.0.0"
   hashes = [
     "h1:h4bKY9PTbm1QmBJncX856dvLr8p9sx6Nstq4kaCcGk4=",
+    "h1:rfazffNVruanlD5DvFTMcNQP3NXDCrDVp8k7WGQG6oM=",
     "zh:043b705433d97765deb8e00b1c74aca3033c9e379f6079b1d124a28ba62c0bc8",
     "zh:27a84e103e3b66896c3f6d2f053335aae9b0bd8a67dc47619ecb4b2da7fbf3a1",
     "zh:2c404aa0cb579e1671cc2a2c098f69ece209a29af39611197af270eaf76ac30a",
